@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Servizi di sviluppo software, consulenza IT, cybersecurity e ottimizzazione processi - MONEY GO S.R.L.S.">
+    <title>Servizi | MONEY GO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header id="main-header">
+        <nav class="container">
+            <div class="logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: inherit;">
+                    <img src="assets/logo_mg.png" alt="Money Go Logo" class="moneygo-logo">
+                    <h1>MONEY GO</h1>
+                </a>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="servizi.html" class="active" style="color: var(--acc-color);">Servizi</a></li>
+                <li><a href="index.html#contact">Contatti</a></li>
+            </ul>
+            <button class="cta-button" onclick="window.location.href='index.html#contact'">Prenota Consulenza</button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <i class="ph-list-bold"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- PAGE HERO -->
+        <section id="services-hero"
+            style="padding-top: 150px; padding-bottom: 60px; background: radial-gradient(circle at center, rgba(5, 5, 5, 0.4) 0%, rgba(5, 5, 5, 0.95) 100%);">
+            <div class="container">
+                <div class="section-header" style="text-align: left; margin-bottom: 0;">
+                    <span class="tag">I NOSTRI SERVIZI</span>
+                    <h3>Soluzioni Software su Misura</h3>
+                    <p class="section-sub" style="margin-left: 0;">Sviluppo, consulenza IT e supporto tecnico per
+                        trasformare il tuo business digitale.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" style="padding-top: 50px;">
+            <div class="container">
+
+                <!-- Categoria 1: Sicurezza Informatica -->
+                <div class="category-block animate-scroll">
+                    <div class="category-header">
+                        <div class="category-icon"><i class="ph-shield-check-bold"></i></div>
+                        <div>
+                            <h4>Sicurezza Informatica</h4>
+                            <p>Proteggi la tua azienda prima che sia troppo tardi. Secondo il Rapporto Clusit 2025, un
+                                attacco informatico costa mediamente <strong>95.000€</strong> a una PMI italiana.</p>
+                        </div>
+                    </div>
+                    <div class="services-grid three-col">
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-shield-bold"></i></div>
+                            <h5>Implementazione Sicurezza Sito</h5>
+                            <p>Setup completo della sicurezza del tuo sito web: certificato SSL, firewall applicativo e
+                                sistema di backup automatico dei dati.</p>
+                            <div class="price-tag"><strong>€ 620</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Certificato SSL installato e configurato</li>
+                                <li><i class="ph-check-circle-bold"></i> Firewall applicativo attivo</li>
+                                <li><i class="ph-check-circle-bold"></i> Backup automatici programmati</li>
+                            </ul>
+                        </div>
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-envelope-bold"></i></div>
+                            <h5>Server Email Aziendale</h5>
+                            <p>Setup e integrazione di un server email professionale con dominio aziendale
+                                personalizzato, antispam e archiviazione sicura.</p>
+                            <div class="price-tag"><strong>€ 480</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Email con dominio aziendale</li>
+                                <li><i class="ph-check-circle-bold"></i> Filtro antispam e antivirus</li>
+                                <li><i class="ph-check-circle-bold"></i> Migrazione caselle esistenti</li>
+                            </ul>
+                        </div>
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-chart-line-bold"></i></div>
+                            <h5>Performance & Monitoraggio</h5>
+                            <p>Ottimizzazione delle performance del sistema e monitoraggio continuo dell'infrastruttura
+                                per garantire velocità e stabilità.</p>
+                            <div class="price-tag"><strong>€ 300</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Audit performance completo</li>
+                                <li><i class="ph-check-circle-bold"></i> Monitoraggio uptime 24/7</li>
+                                <li><i class="ph-check-circle-bold"></i> Report dettagliato con ottimizzazioni</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria 2: Web Development -->
+                <div class="category-block animate-scroll">
+                    <div class="category-header">
+                        <div class="category-icon"><i class="ph-code-bold"></i></div>
+                        <div>
+                            <h4>Web Development</h4>
+                            <p>Siti web e applicazioni costruiti per convertire visitatori in clienti, con performance,
+                                design e SEO curati nei minimi dettagli.</p>
+                        </div>
+                    </div>
+                    <div class="services-grid three-col">
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-browser-bold"></i></div>
+                            <h5>Design & Sviluppo Sito Web</h5>
+                            <p>Realizzazione completa del tuo sito web: dall'ideazione grafica alla messa online, con
+                                design professionale e codice ottimizzato.</p>
+                            <div class="price-tag"><strong>€ 2.150</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Design custom su misura</li>
+                                <li><i class="ph-check-circle-bold"></i> Responsive mobile-first</li>
+                                <li><i class="ph-check-circle-bold"></i> SEO tecnico incluso</li>
+                            </ul>
+                        </div>
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-cloud-bold"></i></div>
+                            <h5>Infrastruttura Cloud</h5>
+                            <p>Setup e configurazione dell'infrastruttura cloud for la tua azienda: scalabile, sicura e
+                                pronta a supportare la crescita del business.</p>
+                            <div class="price-tag"><strong>€ 950</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Configurazione server cloud</li>
+                                <li><i class="ph-check-circle-bold"></i> Ambienti staging e produzione</li>
+                                <li><i class="ph-check-circle-bold"></i> Pipeline CI/CD inclusa</li>
+                            </ul>
+                        </div>
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-database-bold"></i></div>
+                            <h5>Database & Ottimizzazione</h5>
+                            <p>Configurazione, strutturazione e ottimizzazione del database per garantire query veloci,
+                                dati sicuri e performance elevate.</p>
+                            <div class="price-tag"><strong>€ 350</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Configurazione e modellazione dati</li>
+                                <li><i class="ph-check-circle-bold"></i> Ottimizzazione query e indici</li>
+                                <li><i class="ph-check-circle-bold"></i> Backup automatico configurato</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria 3: Gestione Mensile -->
+                <div class="category-block animate-scroll">
+                    <div class="category-header">
+                        <div class="category-icon"><i class="ph-calendar-check-bold"></i></div>
+                        <div>
+                            <h4>Gestione Mensile</h4>
+                            <p>Non preoccuparti più di aggiornamenti, backup, hosting e assistenza. Pensiamo a tutto
+                                noi, ogni mese, con un canone fisso e senza sorprese.</p>
+                        </div>
+                    </div>
+                    <div class="services-grid four-col">
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-hard-drives-bold"></i></div>
+                            <h5>Hosting & Server Dedicato</h5>
+                            <p>Gestione completa dell'hosting e del server dedicato per 12 mesi: configurazione,
+                                aggiornamenti, sicurezza e monitoraggio inclusi.</p>
+                            <div class="price-tag"><strong>€ 1.300</strong> <span
+                                    style="font-size:0.8rem;color:var(--text-secondary)">/anno</span></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Server dedicato configurato</li>
+                                <li><i class="ph-check-circle-bold"></i> Uptime garantito 99.9%</li>
+                                <li><i class="ph-check-circle-bold"></i> Assistenza tecnica inclusa</li>
+                                <li><i class="ph-check-circle-bold"></i> Rinnovo e gestione dominio</li>
+                            </ul>
+                        </div>
+                        <div class="service-card featured animate-scroll">
+                            <div class="badge">PIÙ SCELTO</div>
+                            <div class="icon-box"><i class="ph-wrench-bold"></i></div>
+                            <h5>Manutenzione & Aggiornamenti</h5>
+                            <p>Pacchetto semestrale di manutenzione attiva: aggiornamenti software, correzione bug,
+                                ottimizzazioni e interventi tecnici inclusi.</p>
+                            <div class="price-tag"><strong>€ 450</strong> <span
+                                    style="font-size:0.8rem;color:var(--text-secondary)">/6 mesi</span></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Aggiornamenti CMS e plugin</li>
+                                <li><i class="ph-check-circle-bold"></i> Correzione bug e anomalie</li>
+                                <li><i class="ph-check-circle-bold"></i> Backup settimanale automatico</li>
+                                <li><i class="ph-check-circle-bold"></i> Report mensile sullo stato del sito</li>
+                            </ul>
+                        </div>
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-headset-bold"></i></div>
+                            <h5>Supporto Tecnico & Assistenza</h5>
+                            <p>Pacchetto completo di supporto tecnico remoto: interventi prioritari, consulenza,
+                                risoluzione problemi e assistenza dedicata.</p>
+                            <div class="price-tag"><strong>€ 750</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> Assistenza remota prioritaria</li>
+                                <li><i class="ph-check-circle-bold"></i> Intervento garantito entro 2h</li>
+                                <li><i class="ph-check-circle-bold"></i> Consulenza tecnica dedicata</li>
+                                <li><i class="ph-check-circle-bold"></i> Ticket illimitati inclusi</li>
+                            </ul>
+                        </div>
+                        <div class="service-card animate-scroll">
+                            <div class="icon-box"><i class="ph-terminal-window-bold"></i></div>
+                            <h5>Affitto VPS Mensile</h5>
+                            <p>Server privato virtuale entry-level: perfetto per siti in fase di sviluppo, test e
+                                applicazioni leggere. Accesso root, scalabilità immediata verso piani superiori, nessun
+                                contratto vincolante.</p>
+                            <div class="price-tag"><strong>€5/mese</strong></div>
+                            <ul class="service-features">
+                                <li><i class="ph-check-circle-bold"></i> 1 vCPU – 1 GB RAM – 20 GB SSD</li>
+                                <li><i class="ph-check-circle-bold"></i> Banda 100 Mbps illimitata</li>
+                                <li><i class="ph-check-circle-bold"></i> Accesso root e SSH completo</li>
+                                <li><i class="ph-check-circle-bold"></i> Disdetta flessibile in qualsiasi momento</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING CTA -->
+        <section id="pricing" style="padding-bottom: 150px;">
+            <div class="container">
+                <div class="pricing-cta glass animate-scroll">
+                    <div class="pricing-cta-text">
+                        <span class="tag">PREVENTIVO GRATUITO</span>
+                        <h3>Non sai quale piano fa per te?</h3>
+                        <p>Contattaci: analizziamo le tue esigenze e ti proponiamo la soluzione più adatta, senza
+                            impegno.</p>
+                    </div>
+                    <div class="pricing-cta-actions">
+                        <a href="index.html#contact" class="primary-btn">Parla con noi</a>
+                        <p class="pricing-note">Risposta entro 24 ore lavorative</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <a href="index.html"
+                        style="display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: inherit;">
+                        <img src="assets/logo_mg.png" alt="Money Go Logo" class="moneygo-logo" style="height:32px;">
+                        <h1>MONEY GO</h1>
+                    </a>
+                </div>
+                <p>Sviluppo software, consulenza IT, cybersecurity<br>e ottimizzazione dei processi aziendali.</p>
+                <p class="footer-copy">&copy; 2026 MONEY GO S.R.L.S.<br>Via Appia Nuova, 78 – 00178 Roma (RM) –
+                    P.IVA/C.F. 18320821004<br>Tutti i diritti riservati.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h6>Servizi</h6>
+                    <ul>
+                        <li><a href="servizi.html">Sicurezza Informatica</a></li>
+                        <li><a href="servizi.html">Web Development</a></li>
+                        <li><a href="servizi.html">Gestione Mensile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h6>Azienda</h6>
+                    <ul>
+                        <li><a href="index.html#contact">Contatti</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-socials">
+                <a href="#" aria-label="LinkedIn"><i class="ph-linkedin-logo-bold"></i></a>
+                <a href="#" aria-label="Twitter"><i class="ph-twitter-logo-bold"></i></a>
+                <a href="#" aria-label="GitHub"><i class="ph-github-logo-bold"></i></a>
+                <a href="#" aria-label="Instagram"><i class="ph-instagram-logo-bold"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
