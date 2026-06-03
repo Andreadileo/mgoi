@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FastShip – Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-hero {
+      background: linear-gradient(135deg, var(--dark), var(--gray-800));
+      padding: 2rem;
+      color: var(--white);
+    }
+    .admin-hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .admin-hero h1 { font-size: 1.5rem; font-weight: 800; }
+    .admin-hero p { color: var(--gray-400); font-size: 0.88rem; margin-top: 0.2rem; }
+    .new-shipment-panel { display: none; }
+    .new-shipment-panel.open { display: block; }
+    .detail-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .detail-row span { font-size: 0.78rem; background: var(--gray-100); padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--gray-600); }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🚚</div>
+      <span class="logo-text">Fast<span>Ship</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">← Sito cliente</a>
+      <a href="admin.html" class="active" style="color:var(--yellow)">⚙ Dashboard Admin</a>
+    </nav>
+  </div>
+</header>
+
+<div class="admin-hero">
+  <div class="admin-hero-inner">
+    <div>
+      <h1>Dashboard Operatore</h1>
+      <p>Gestisci tutte le spedizioni in tempo reale</p>
+    </div>
+    <button class="btn btn-primary" onclick="toggleNewPanel()">+ Nuova spedizione</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-icon yellow">📦</div>
+      <div class="stat-info">
+        <label>Totale spedizioni</label>
+        <div class="stat-value" id="statTotal">–</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">🚚</div>
+      <div class="stat-info">
+        <label>In transito</label>
+        <div class="stat-value" id="statTransit">–</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">🕐</div>
+      <div class="stat-info">
+        <label>In attesa</label>
+        <div class="stat-value" id="statPending">–</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div class="stat-info">
+        <label>Consegnate</label>
+        <div class="stat-value" id="statDelivered">–</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NUOVA SPEDIZIONE (COLLAPSE) -->
+  <div class="form-card new-shipment-panel" id="newPanel" style="margin-bottom:2rem;">
+    <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:1.25rem;">+ Crea nuova spedizione (Admin)</h2>
+    <form id="adminSendForm" onsubmit="adminCreateShipment(event)">
+      <div class="form-section-title">📤 Mittente</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Nome *</label><input type="text" id="as-name" required></div>
+        <div class="form-group"><label>Telefono *</label><input type="tel" id="as-phone" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="as-email"></div>
+        <div class="form-group"><label>Indirizzo *</label><input type="text" id="as-address" required></div>
+      </div>
+      <div class="form-section-title">📥 Destinatario</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Nome *</label><input type="text" id="ar-name" required></div>
+        <div class="form-group"><label>Telefono *</label><input type="tel" id="ar-phone" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="ar-email"></div>
+        <div class="form-group"><label>Indirizzo *</label><input type="text" id="ar-address" required></div>
+      </div>
+      <div class="form-section-title">📦 Pacco & Servizio</div>
+      <div class="form-grid cols-3">
+        <div class="form-group"><label>Peso (kg) *</label><input type="number" id="ap-weight" min="0.1" step="0.1" required></div>
+        <div class="form-group"><label>Dimensioni</label><input type="text" id="ap-dim" placeholder="30x20x15 cm"></div>
+        <div class="form-group"><label>Valore (€)</label><input type="number" id="ap-value" min="0"></div>
+        <div class="form-group"><label>Descrizione *</label><input type="text" id="ap-desc" required></div>
+        <div class="form-group">
+          <label>Servizio *</label>
+          <select id="ap-service">
+            <option>Express</option>
+            <option>Standard</option>
+            <option>Economy</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Note</label><input type="text" id="ap-notes"></div>
+      </div>
+      <div class="form-actions" style="gap:0.75rem">
+        <button type="button" class="btn" style="background:var(--gray-100)" onclick="toggleNewPanel()">Annulla</button>
+        <button type="submit" class="btn btn-primary">Crea spedizione</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <div class="table-header">
+      <h2>Spedizioni</h2>
+      <div class="table-filters">
+        <input type="text" id="searchInput" placeholder="🔍 Cerca..." oninput="applyFilters()" style="width:200px">
+        <select id="statusFilter" onchange="applyFilters()">
+          <option value="all">Tutti gli stati</option>
+          <option>Ordine creato</option>
+          <option>Ritirato dal mittente</option>
+          <option>In transito</option>
+          <option>Arrivato al centro smistamento</option>
+          <option>In consegna</option>
+          <option>Consegnato</option>
+        </select>
+        <button class="btn btn-sm btn-primary" onclick="loadShipments()">↻ Aggiorna</button>
+      </div>
+    </div>
+    <div id="tableBody">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
