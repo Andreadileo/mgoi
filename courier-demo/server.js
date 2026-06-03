@@ -25,12 +25,14 @@ function generateTrackingNumber() {
   return `FX-${d}-${rand}`;
 }
 
+// Gap in minuti tra uno step e il successivo (realistico per un corriere)
+const STEP_GAPS_MINUTES = [0, 90, 180, 120, 240, 60];
+
 function buildTimeline(statusIndex, createdAt) {
   const timeline = [];
-  const base = new Date(createdAt);
+  let t = new Date(createdAt);
   for (let i = 0; i <= statusIndex; i++) {
-    const t = new Date(base);
-    t.setHours(t.getHours() + i * 6);
+    if (i > 0) t = new Date(t.getTime() + STEP_GAPS_MINUTES[i] * 60 * 1000);
     timeline.push({
       status: STATUSES[i],
       timestamp: t.toISOString(),
@@ -48,6 +50,19 @@ function pickLocation(step) {
   return locations[step] || 'In transito';
 }
 
+function hoursAgo(h) {
+  return new Date(Date.now() - h * 60 * 60 * 1000).toISOString();
+}
+
+function daysFromNow(d) {
+  const t = new Date();
+  t.setDate(t.getDate() + d);
+  return t.toISOString().slice(0, 10);
+}
+
+// Spedizione 1: partita stamattina, ora "In consegna" → arriva oggi
+// Spedizione 2: partita ieri, consegnata stamattina → storico completato
+// Spedizione 3: appena ritirata dal corriere → in corso
 let shipments = [
   {
     id: uuidv4(),
@@ -55,10 +70,10 @@ let shipments = [
     sender: { name: 'Marco Rossi', address: 'Via Roma 1, Milano', phone: '+39 02 1234567', email: 'marco@example.com' },
     recipient: { name: 'Giulia Bianchi', address: 'Via Napoli 5, Roma', phone: '+39 06 7654321', email: 'giulia@example.com' },
     package: { weight: 2.5, dimensions: '30x20x15 cm', description: 'Libri', value: 50 },
-    statusIndex: 4,
+    statusIndex: 4,           // "In consegna" — partita stamattina, arriva oggi
     service: 'Express',
-    estimatedDelivery: '2026-06-03',
-    createdAt: '2026-06-01T08:00:00.000Z',
+    estimatedDelivery: daysFromNow(0),
+    createdAt: hoursAgo(8),   // ordine creato 8 ore fa
     notes: '',
   },
   {
@@ -67,10 +82,10 @@ let shipments = [
     sender: { name: 'Luca Ferrari', address: 'Corso Vittorio 10, Torino', phone: '+39 011 9876543', email: 'luca@example.com' },
     recipient: { name: 'Sofia Marino', address: 'Via Garibaldi 22, Napoli', phone: '+39 081 1234567', email: 'sofia@example.com' },
     package: { weight: 5.0, dimensions: '40x30x20 cm', description: 'Elettronica', value: 350 },
-    statusIndex: 5,
+    statusIndex: 5,           // Consegnata stamattina
     service: 'Standard',
-    estimatedDelivery: '2026-06-02',
-    createdAt: '2026-05-30T10:00:00.000Z',
+    estimatedDelivery: daysFromNow(0),
+    createdAt: hoursAgo(32),  // ordine creato ieri
     notes: 'Fragile',
   },
   {
@@ -79,10 +94,10 @@ let shipments = [
     sender: { name: 'Anna Conti', address: 'Via Verdi 3, Bologna', phone: '+39 051 4567890', email: 'anna@example.com' },
     recipient: { name: 'Roberto Esposito', address: 'Piazza Duomo 1, Firenze', phone: '+39 055 9876543', email: 'roberto@example.com' },
     package: { weight: 1.2, dimensions: '20x15x10 cm', description: 'Abbigliamento', value: 120 },
-    statusIndex: 1,
+    statusIndex: 1,           // "Ritirato dal mittente" — appena presa in carico
     service: 'Economy',
-    estimatedDelivery: '2026-06-06',
-    createdAt: '2026-06-03T07:00:00.000Z',
+    estimatedDelivery: daysFromNow(3),
+    createdAt: hoursAgo(2),   // ordine creato 2 ore fa
     notes: '',
   },
 ];
