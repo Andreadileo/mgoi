@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FastShip – Tracking & Spedizioni</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🚚</div>
+      <span class="logo-text">Fast<span>Ship</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="active">Tracking</a>
+      <a href="index.html" id="nav-send">Invia Pacco</a>
+      <a href="admin.html" class="nav-admin">⚙ Admin</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO / TRACKING -->
+<section class="hero" id="section-track">
+  <h1>Traccia la tua <span>spedizione</span></h1>
+  <p>Inserisci il numero di tracking per conoscere lo stato del tuo pacco in tempo reale</p>
+  <div class="track-box">
+    <h2>🔍 Traccia spedizione</h2>
+    <div class="track-input-row">
+      <input type="text" id="trackingInput" placeholder="es. FX-20260602-11234" maxlength="30"
+             onkeydown="if(event.key==='Enter') trackPackage()">
+      <button class="btn btn-primary" onclick="trackPackage()">Traccia</button>
+    </div>
+    <p style="font-size:0.78rem; color:var(--gray-400); margin-top:0.75rem;">
+      Demo: prova con <strong style="color:var(--dark)">FX-20260602-11234</strong> o <strong style="color:var(--dark)">FX-20260601-98765</strong>
+    </p>
+  </div>
+</section>
+
+<div class="container">
+  <!-- TRACKING RESULT -->
+  <div id="trackResult"></div>
+
+  <!-- TABS: TRACK / SEND -->
+  <div class="tabs" id="mainTabs">
+    <button class="tab active" onclick="showTab('track')">📦 Tracking</button>
+    <button class="tab" id="tabSend" onclick="showTab('send')">✉ Invia un pacco</button>
+  </div>
+
+  <div id="panelTrack" class="tab-panel active">
+    <div style="text-align:center; padding:3rem; color:var(--gray-400);">
+      <div style="font-size:3rem; margin-bottom:1rem;">📬</div>
+      <p>Inserisci un numero di tracking in alto per visualizzare lo stato della spedizione.</p>
+    </div>
+  </div>
+
+  <div id="panelSend" class="tab-panel">
+    <div class="form-card">
+      <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:0.25rem;">Crea nuova spedizione</h2>
+      <p style="color:var(--gray-400); font-size:0.88rem; margin-bottom:1.5rem;">
+        Compila il modulo per inviare un pacco. Riceverai subito il numero di tracking.
+      </p>
+
+      <form id="sendForm" onsubmit="submitSend(event)">
+
+        <div class="form-section-title">📤 Mittente</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome e cognome *</label>
+            <input type="text" id="s-name" placeholder="Mario Rossi" required>
+          </div>
+          <div class="form-group">
+            <label>Telefono *</label>
+            <input type="tel" id="s-phone" placeholder="+39 02 1234567" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" id="s-email" placeholder="mario@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Indirizzo di ritiro *</label>
+            <input type="text" id="s-address" placeholder="Via Roma 1, 20100 Milano" required>
+          </div>
+        </div>
+
+        <div class="form-section-title">📥 Destinatario</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nome e cognome *</label>
+            <input type="text" id="r-name" placeholder="Laura Bianchi" required>
+          </div>
+          <div class="form-group">
+            <label>Telefono *</label>
+            <input type="tel" id="r-phone" placeholder="+39 06 7654321" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="r-email" placeholder="laura@example.com">
+          </div>
+          <div class="form-group">
+            <label>Indirizzo di consegna *</label>
+            <input type="text" id="r-address" placeholder="Via Napoli 5, 00100 Roma" required>
+          </div>
+        </div>
+
+        <div class="form-section-title">📦 Dettagli pacco</div>
+        <div class="form-grid cols-3">
+          <div class="form-group">
+            <label>Peso (kg) *</label>
+            <input type="number" id="p-weight" placeholder="2.5" min="0.1" step="0.1" required>
+          </div>
+          <div class="form-group">
+            <label>Dimensioni</label>
+            <input type="text" id="p-dim" placeholder="30x20x15 cm">
+          </div>
+          <div class="form-group">
+            <label>Valore dichiarato (€)</label>
+            <input type="number" id="p-value" placeholder="100" min="0">
+          </div>
+          <div class="form-group form-full">
+            <label>Descrizione contenuto *</label>
+            <input type="text" id="p-desc" placeholder="es. Abbigliamento, Libri, Elettronica..." required>
+          </div>
+        </div>
+
+        <div class="form-section-title">🚀 Servizio di spedizione</div>
+        <div class="form-grid">
+          <div class="service-cards">
+            <div class="service-card selected" onclick="selectService('Express', this)">
+              <h4>⚡ Express</h4>
+              <p>Consegna entro il giorno lavorativo successivo</p>
+              <div class="price">€ 14,90</div>
+            </div>
+            <div class="service-card" onclick="selectService('Standard', this)">
+              <h4>📦 Standard</h4>
+              <p>Consegna in 2-3 giorni lavorativi</p>
+              <div class="price">€ 7,90</div>
+            </div>
+            <div class="service-card" onclick="selectService('Economy', this)">
+              <h4>🐢 Economy</h4>
+              <p>Consegna in 4-5 giorni lavorativi</p>
+              <div class="price">€ 4,90</div>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" id="selectedService" value="Express">
+
+        <div class="form-grid" style="margin-top:1rem;">
+          <div class="form-group form-full">
+            <label>Note per il corriere</label>
+            <input type="text" id="p-notes" placeholder="es. Fragile, Non capovolgere, Consegnare al piano...">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="sendBtn">
+            ✉ Crea spedizione
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h2>Spedizione creata!</h2>
+    <p>La tua spedizione è stata registrata con successo.</p>
+    <p>Il numero di tracking è:</p>
+    <div class="tracking-pill" id="modalTrackingNumber">–</div>
+    <p style="margin-bottom:1.5rem;">Conserva questo codice per tracciare il tuo pacco.</p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="trackFromModal()">📦 Traccia ora</button>
+      <button class="btn" style="background:var(--gray-100)" onclick="closeModal()">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
